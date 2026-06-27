@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FFVS Prijemni Test — Banja Luka</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --surface2: #f9f8f5;
+    --border: #e0ddd6;
+    --border-strong: #c8c5bc;
+    --text: #1a1a18;
+    --text2: #5a5a56;
+    --text3: #8a8a85;
+    --accent: #2563eb;
+    --accent-bg: #eff6ff;
+    --accent-border: #93c5fd;
+    --success: #16a34a;
+    --success-bg: #f0fdf4;
+    --success-border: #86efac;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --danger-border: #fca5a5;
+    --radius: 8px;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 1rem;
+  }
+  .container { max-width: 680px; margin: 0 auto; }
+
+  /* Header */
+  .site-header {
+    text-align: center;
+    padding: 2rem 0 1.5rem;
+  }
+  .site-header h1 { font-size: 22px; font-weight: 600; color: var(--text); }
+  .site-header p { font-size: 14px; color: var(--text2); margin-top: 4px; }
+  .badge-ffvs {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    background: var(--accent-bg);
+    border: 1px solid var(--accent-border);
+    border-radius: 20px;
+    padding: 3px 10px;
+    margin-bottom: 10px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Start screen */
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 1.25rem 0; }
+  .stat-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    text-align: center;
+  }
+  .stat-box .val { font-size: 24px; font-weight: 600; color: var(--text); }
+  .stat-box .lbl { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+  .slider-wrap { margin: 1.25rem 0; }
+  .slider-wrap label { font-size: 14px; color: var(--text2); display: block; margin-bottom: 8px; }
+  input[type=range] {
+    width: 100%;
+    height: 4px;
+    appearance: none;
+    background: var(--border);
+    border-radius: 2px;
+    outline: none;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    border: none;
+  }
+  .slider-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--text3); margin-top: 5px; }
+  .slider-labels .mid { font-weight: 600; color: var(--text); }
+
+  /* Buttons */
+  .btn {
+    display: inline-block;
+    padding: 9px 20px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  .btn:hover { background: var(--surface2); }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1.25rem; }
+
+  /* Progress */
+  .progress-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .progress-row span { font-size: 13px; color: var(--text2); }
+  .progress-bar { height: 5px; background: var(--border); border-radius: 3px; }
+  .progress-fill { height: 5px; background: var(--accent); border-radius: 3px; transition: width 0.3s ease; }
+
+  /* Question */
+  .q-meta { font-size: 12px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .area-tag {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .q-text { font-size: 16px; font-weight: 500; line-height: 1.5; color: var(--text); margin-bottom: 1.1rem; }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s;
+    user-select: none;
+  }
+  .opt:hover:not(.locked) { background: var(--surface2); border-color: var(--border-strong); }
+  .opt.selected { border-color: var(--accent-border); background: var(--accent-bg); }
+  .opt.correct { border-color: var(--success-border); background: var(--success-bg); }
+  .opt.wrong { border-color: var(--danger-border); background: var(--danger-bg); }
+  .opt .letter {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600;
+    flex-shrink: 0;
+    color: var(--text2);
+    transition: background 0.12s, color 0.12s;
+  }
+  .opt.selected .letter { background: var(--accent); color: #fff; }
+  .opt.correct .letter { background: var(--success); color: #fff; }
+  .opt.wrong .letter { background: var(--danger); color: #fff; }
+  .opt .opt-text { font-size: 14px; color: var(--text); line-height: 1.4; }
+  .opt.correct .opt-text { color: var(--success); font-weight: 500; }
+  .opt.wrong .opt-text { color: var(--danger); }
+
+  /* Result screen */
+  .score-hero { text-align: center; padding: 1rem 0; }
+  .score-pct { font-size: 56px; font-weight: 700; color: var(--text); line-height: 1; }
+  .score-msg { font-size: 15px; color: var(--text2); margin-top: 6px; }
+  .score-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 1.25rem 0; }
+  .score-cell { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; text-align: center; }
+  .score-cell .val { font-size: 22px; font-weight: 600; }
+  .score-cell .lbl { font-size: 12px; color: var(--text3); margin-top: 2px; }
+  .green { color: var(--success); }
+  .red { color: var(--danger); }
+  .gray { color: var(--text3); }
+
+  /* Review */
+  .review-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .review-icon { font-size: 16px; flex-shrink: 0; width: 22px; margin-top: 1px; }
+  .review-q { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 5px; line-height: 1.4; }
+  .review-ans { font-size: 12px; margin-top: 3px; }
+
+  /* Area filter */
+  .filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1rem; }
+  .filter-btn {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text2);
+    cursor: pointer;
+  }
+  .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* Hidden */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .stat-grid, .score-grid { grid-template-columns: 1fr 1fr; }
+    .score-pct { font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="site-header">
+    <div class="badge-ffvs">FFVS — Univerzitet u Banjoj Luci</div>
+    <h1>Prijemni test</h1>
+    <p>Test opšte informisanosti iz oblasti sporta</p>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="screen-start" class="screen active">
+    <div class="card">
+      <div class="stat-grid">
+        <div class="stat-box"><div class="val">120+</div><div class="lbl">Pitanja u bazi</div></div>
+        <div class="stat-box"><div class="val">21</div><div class="lbl">Oblast</div></div>
+      </div>
+      <div class="slider-wrap">
+        <label>Broj pitanja po testu: <strong id="q-count-lbl">30</strong></label>
+        <input type="range" id="q-count" min="10" max="30" step="5" value="30" oninput="document.getElementById('q-count-lbl').textContent=this.value">
+        <div class="slider-labels"><span>10</span><span class="mid" id="q-lbl-mid"></span><span>30</span></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="startTest()">Počni test →</button>
+      </div>
+      <p style="font-size:12px;color:var(--text3);margin-top:12px;">Svaki test ima nasumično odabrana pitanja — uvijek drugačiji raspored.</p>
+    </div>
+  </div>
+
+  <!-- TEST SCREEN -->
+  <div id="screen-test" class="screen">
+    <div class="progress-row">
+      <span id="q-counter">1 / 30</span>
+      <span id="q-score-live">0 tačno</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress" style="width:0%"></div></div>
+    <div style="height:14px;"></div>
+    <div id="q-container"></div>
+    <div class="btn-row">
+      <button class="btn" id="btn-prev" onclick="prevQ()" disabled>← Prethodno</button>
+      <button class="btn btn-primary" id="btn-next" onclick="nextQ()">Sljedeće →</button>
+      <button class="btn btn-primary" id="btn-finish" onclick="finishTest()" style="display:none;">Završi test</button>
+      <button class="btn" id="btn-reveal" onclick="revealAnswer()">Otkrij odgovor</button>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="screen-result" class="screen">
+    <div class="card">
+      <div class="score-hero">
+        <div class="score-pct" id="res-pct">0%</div>
+        <div class="score-msg" id="res-msg"></div>
+      </div>
+      <div class="score-grid">
+        <div class="score-cell"><div class="val green" id="res-correct">0</div><div class="lbl">Tačno</div></div>
+        <div class="score-cell"><div class="val red" id="res-wrong">0</div><div class="lbl">Netačno</div></div>
+        <div class="score-cell"><div class="val gray" id="res-skip">0</div><div class="lbl">Preskočeno</div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="startTest()">Novi test →</button>
+        <button class="btn" onclick="showReview()">Pregled odgovora</button>
+        <button class="btn" onclick="goHome()">Početna</button>
+      </div>
+    </div>
+    <div id="review-section" style="display:none;margin-top:1rem;">
+      <div class="card" style="padding:1rem;">
+        <h3 style="font-size:15px;font-weight:600;margin-bottom:12px;">Pregled odgovora</h3>
+        <div class="filter-row" id="filter-row">
+          <button class="filter-btn active" onclick="filterReview('sve',this)">Sve</button>
+          <button class="filter-btn" onclick="filterReview('tacno',this)">Tačno ✓</button>
+          <button class="filter-btn" onclick="filterReview('netacno',this)">Netačno ✗</button>
+          <button class="filter-btn" onclick="filterReview('preskoceno',this)">Preskočeno</button>
+        </div>
+        <div id="review-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const QS = [
+  {q:"Koje godine su održane prve moderne Olimpijske igre?",o:["1904.","1896.","1900."],a:1,ar:"Olimpizam"},
+  {q:"U kom gradu su održane prve moderne Olimpijske igre?",o:["London","Atina","Pariz"],a:1,ar:"Olimpizam"},
+  {q:"Ko je osnivač modernih Olimpijskih igara?",o:["Avery Brundage","Žak Rog","Pjer de Kuberten"],a:2,ar:"Olimpizam"},
+  {q:"Koliko olimpijskih krugova ima na olimpijskoj zastavi?",o:["4","5","6"],a:1,ar:"Olimpizam"},
+  {q:"Šta simbolišu olimpijski krugovi?",o:["Pet država domaćina","Pet kontinenata","Pet sportskih disciplina"],a:1,ar:"Olimpizam"},
+  {q:"Na koliko godina se održavaju Ljetne olimpijske igre?",o:["2 godine","3 godine","4 godine"],a:2,ar:"Olimpizam"},
+  {q:"Gdje se nalazi sjedište Međunarodnog olimpijskog komiteta (MOK)?",o:["Lozana","Bern","Ženeva"],a:0,ar:"Olimpizam"},
+  {q:"Koje godine su održane Zimske olimpijske igre u Sarajevu?",o:["1980.","1988.","1984."],a:2,ar:"Olimpizam"},
+  {q:"Koji je olimpijski moto?",o:["Sport za sve","Snaga i čast","Brže, više, jače (Citius, Altius, Fortius)"],a:2,ar:"Olimpizam"},
+  {q:"Gdje se tradicionalno pali olimpijski plamen?",o:["Atina, Grčka","Rim, Italija","Olimpija, Grčka"],a:2,ar:"Olimpizam"},
+  {q:"Koji grad je domaćin Ljetnih olimpijskih igara 2024. godine?",o:["Los Anđeles","Tokio","Pariz"],a:2,ar:"Olimpizam"},
+  {q:"Koji grad je domaćin Ljetnih olimpijskih igara 2028. godine?",o:["Brisbane","Pariz","Los Anđeles"],a:2,ar:"Olimpizam"},
+  {q:"Koji grad je bio domaćin Zimskih olimpijskih igara 2022. godine?",o:["Peking","Soči","Pjongčang"],a:0,ar:"Olimpizam"},
+  {q:"Koji sportista je osvojio najviše olimpijskih medalja u istoriji?",o:["Usain Bolt","Majkl Felps","Larisa Latinina"],a:1,ar:"Olimpizam"},
+  {q:"Koje godine su prve Zimske olimpijske igre održane?",o:["1924.","1928.","1920."],a:0,ar:"Olimpizam"},
+  {q:"U kom gradu su održane prve Zimske olimpijske igre?",o:["Šamoni (Francuska)","Insbruk (Austrija)","Sankt Moric (Švajcarska)"],a:0,ar:"Olimpizam"},
+  {q:"Koje godine je osnovan Međunarodni olimpijski komitet?",o:["1900.","1894.","1896."],a:1,ar:"Olimpizam"},
+  {q:"Šta su Paraolimpijske igre?",o:["Igre za juniore","Igre za sportiste sa invaliditetom","Igre za amatere"],a:1,ar:"Olimpizam"},
+  {q:"Koliko igrača jednog tima je na terenu u fudbalu (bez golmana)?",o:["10","9","11"],a:0,ar:"Fudbal"},
+  {q:"Koliko traje regularni dio fudbalske utakmice?",o:["90 minuta","100 minuta","80 minuta"],a:0,ar:"Fudbal"},
+  {q:"Šta znači žuti karton u fudbalu?",o:["Penal za protivnika","Isključenje sa terena","Upozorenje igraču"],a:2,ar:"Fudbal"},
+  {q:"Šta znači crveni karton u fudbalu?",o:["Isključenje igrača","Drugo upozorenje","Slobodan udarac"],a:0,ar:"Fudbal"},
+  {q:"Koja organizacija je najviše svjetsko fudbalsko tijelo?",o:["CONMEBOL","FIFA","UEFA"],a:1,ar:"Fudbal"},
+  {q:"Koja organizacija upravlja evropskim fudbalom?",o:["CAF","FIFA","UEFA"],a:2,ar:"Fudbal"},
+  {q:"Koje godine je osnovana FIFA?",o:["1910.","1900.","1904."],a:2,ar:"Fudbal"},
+  {q:"Šta je 'offside' (zaleđe) u fudbalu?",o:["Početni udarac","Položaj napadača ispred zadnjeg branioca u trenutku dodavanja","Udarac iz ugla"],a:1,ar:"Fudbal"},
+  {q:"Šta je 'hat-trick' u fudbalu?",o:["Tri gola jednog igrača u istoj utakmici","Tri žuta kartona u jednoj utakmici","Tri pobjede zaredom"],a:0,ar:"Fudbal"},
+  {q:"Ko je osvojio Svjetsko prvenstvo u fudbalu 2022. godine?",o:["Argentina","Francuska","Brazil"],a:0,ar:"Fudbal"},
+  {q:"U kojoj zemlji je održano SP u fudbalu 2022. godine?",o:["Katar","Rusija","Brazil"],a:0,ar:"Fudbal"},
+  {q:"Koja zemlja je osvojila najviše svjetskih prvenstava u fudbalu?",o:["Njemačka","Italija","Brazil"],a:2,ar:"Fudbal"},
+  {q:"Šta je penal u fudbalu?",o:["Udarac iz ugla","Slobodan udarac sa centra","Udarac sa 11 metara nakon prekršaja u šesnaestercu"],a:2,ar:"Fudbal"},
+  {q:"Koji klub je osvojio najviše titula Lige šampiona?",o:["AC Milan","Bayern München","Real Madrid"],a:2,ar:"Fudbal"},
+  {q:"Koliko poena nosi pobjeda u fudbalskoj ligi?",o:["1 bod","3 boda","2 boda"],a:1,ar:"Fudbal"},
+  {q:"Koliko poena nosi nerešen rezultat u fudbalu?",o:["0 bodova","1 bod svakom timu","2 boda svakom timu"],a:1,ar:"Fudbal"},
+  {q:"Šta je 'VAR' tehnologija u fudbalu?",o:["Naziv takmičenja","Vrsta lopte","Video asistencija sudiji"],a:2,ar:"Fudbal"},
+  {q:"Koja reprezentacija je prvi pobjednik SP u fudbalu 1930?",o:["Argentina","Brazil","Urugvaj"],a:2,ar:"Fudbal"},
+  {q:"Koje godine je prvi put održano Svjetsko prvenstvo u fudbalu?",o:["1924.","1930.","1934."],a:1,ar:"Fudbal"},
+  {q:"Ko je poznat kao 'Kralj fudbala'?",o:["Pep Gvardiola","Pele","Maradona"],a:1,ar:"Fudbal"},
+  {q:"Šta je 'korner' u fudbalu?",o:["Udarac iz ugla","Slobodan udarac","Udarac sa centra"],a:0,ar:"Fudbal"},
+  {q:"Koliko igrača jednog tima je na terenu u košarci?",o:["5","7","6"],a:0,ar:"Košarka"},
+  {q:"Koliko poena vrijedi šut iza linije za tri poena?",o:["4 poena","3 poena","2 poena"],a:1,ar:"Košarka"},
+  {q:"Koliko poena vrijedi slobodno bacanje u košarci?",o:["3 poena","2 poena","1 poen"],a:2,ar:"Košarka"},
+  {q:"Koliko traje jedna četvrtina u NBA ligi?",o:["12 minuta","15 minuta","10 minuta"],a:0,ar:"Košarka"},
+  {q:"Koliko traje jedna četvrtina po FIBA pravilima?",o:["8 minuta","12 minuta","10 minuta"],a:2,ar:"Košarka"},
+  {q:"Koliko sekundi tim ima za napad po FIBA pravilima?",o:["24 sekunde","30 sekundi","20 sekundi"],a:0,ar:"Košarka"},
+  {q:"Ko je izumio košarku?",o:["Vilijam Morgan","Džejms Nejsmit","Volter Kamp"],a:1,ar:"Košarka"},
+  {q:"Koje godine je izumljena košarka?",o:["1885.","1900.","1891."],a:2,ar:"Košarka"},
+  {q:"Na kojoj visini se nalazi koš u košarci?",o:["3,05 m","2,80 m","3,20 m"],a:0,ar:"Košarka"},
+  {q:"Koliko igrača ima jedan tim u basketu 3x3?",o:["4","3","5"],a:1,ar:"Košarka"},
+  {q:"Koja organizacija je vrhovno tijelo svjetske košarke?",o:["NBA","EuroLeague","FIBA"],a:2,ar:"Košarka"},
+  {q:"Šta znači 'triple-double' u košarci?",o:["Tri trojke zaredom","Tri faula u nizu","Dvocifren broj u tri statističke kategorije"],a:2,ar:"Košarka"},
+  {q:"Koja pozicija u košarci je tipično najviša i igra najbliže košu?",o:["Plejmejker","Bek šuter","Centar"],a:2,ar:"Košarka"},
+  {q:"Koliko igrača jednog tima je na terenu u odbojci?",o:["6","7","5"],a:0,ar:"Odbojka"},
+  {q:"Do koliko poena se igra jedan set u odbojci?",o:["30 poena","25 poena","21 poen"],a:1,ar:"Odbojka"},
+  {q:"Koliko setova je potrebno za pobjedu u odbojci (best of 5)?",o:["3 osvojena seta","4 osvojena seta","2 osvojena seta"],a:0,ar:"Odbojka"},
+  {q:"Do koliko poena se igra peti, odlučujući set u odbojci?",o:["25 poena","21 poen","15 poena"],a:2,ar:"Odbojka"},
+  {q:"Koliko puta smije jedan tim dodirnuti loptu prije prebacivanja?",o:["2 dodira","4 dodira","3 dodira"],a:2,ar:"Odbojka"},
+  {q:"Šta je 'libero' u odbojci?",o:["Igrač koji izvodi samo servis","Kapiten tima","Specijalizovani igrač za odbranu"],a:2,ar:"Odbojka"},
+  {q:"Ko je izumio odbojku?",o:["Džejms Nejsmit","Vilijam Morgan","Volter Kamp"],a:1,ar:"Odbojka"},
+  {q:"Koje godine je izumljena odbojka?",o:["1900.","1895.","1910."],a:1,ar:"Odbojka"},
+  {q:"Koja međunarodna federacija upravlja odbojkom?",o:["FIVB","FIFA","FIBA"],a:0,ar:"Odbojka"},
+  {q:"Koliko igrača jednog tima učestvuje u plažnoj odbojci?",o:["4","2","6"],a:1,ar:"Odbojka"},
+  {q:"Na kojoj podlozi se igra plažna odbojka?",o:["Parket","Pijesak","Trava"],a:1,ar:"Odbojka"},
+  {q:"Koliko igrača jednog tima je na terenu u rukometu?",o:["8","6","7"],a:2,ar:"Rukomet"},
+  {q:"Koliko traje regularni dio rukometne utakmice (seniori)?",o:["60 minuta (2x30)","40 minuta","90 minuta"],a:0,ar:"Rukomet"},
+  {q:"Koliko traje jedno poluvrijeme u rukometu?",o:["45 minuta","30 minuta","20 minuta"],a:1,ar:"Rukomet"},
+  {q:"Šta je 'sedmerac' u rukometu?",o:["Kazneni udarac sa 7 metara","Slobodno bacanje","Udarac iz ugla"],a:0,ar:"Rukomet"},
+  {q:"Koje godine je rukomet postao olimpijski sport za muškarce?",o:["1960.","1980.","1972."],a:2,ar:"Rukomet"},
+  {q:"Koja organizacija upravlja svjetskim rukometom?",o:["FIBA","IHF","FIFA"],a:1,ar:"Rukomet"},
+  {q:"Koje godine je rukomet postao olimpijski sport za žene?",o:["1976.","1972.","1980."],a:0,ar:"Rukomet"},
+  {q:"Koja je dužina rukometnog terena?",o:["30 metara","50 metara","40 metara"],a:2,ar:"Rukomet"},
+  {q:"Koja je širina rukometnog terena?",o:["15 metara","20 metara","25 metara"],a:1,ar:"Rukomet"},
+  {q:"Koliko je udaljena linija za sedmerac od gola u rukometu?",o:["7 metara","9 metara","11 metara"],a:0,ar:"Rukomet"},
+  {q:"Koliko Grend Slem turnira postoji u tenisu godišnje?",o:["4","3","5"],a:0,ar:"Tenis"},
+  {q:"Koji je Grend Slem turnir koji se igra na šljaci?",o:["US Open","Rolan Garos (French Open)","Vimbldon"],a:1,ar:"Tenis"},
+  {q:"Na kojoj podlozi se igra Vimbldon?",o:["Šljaka","Trava","Tvrda podloga"],a:1,ar:"Tenis"},
+  {q:"Šta je 'brejk' u tenisu?",o:["Prvi poen u gemu","Promašen servis","Osvajanje gema na servis protivnika"],a:2,ar:"Tenis"},
+  {q:"Kako se zove rezultat 40:40 u tenisu?",o:["Brejk poen","Deuce (igra)","Set poen"],a:1,ar:"Tenis"},
+  {q:"Šta je 'as' u tenisu?",o:["Pogodak u mrežu","Duplo izgubljen servis","Servis koji protivnik ne dotakne reketom"],a:2,ar:"Tenis"},
+  {q:"Koja organizacija upravlja muškim profesionalnim tenisom?",o:["ITF","WTA","ATP"],a:2,ar:"Tenis"},
+  {q:"Koja organizacija upravlja ženskim profesionalnim tenisom?",o:["ATP","WTA","FIFA"],a:1,ar:"Tenis"},
+  {q:"Šta je 'tie-break' u tenisu?",o:["Dodatni set","Prekid meča zbog kiše","Poseban niz poena za odlučivanje seta pri 6:6"],a:2,ar:"Tenis"},
+  {q:"Koji Grend Slem turnir se igra na tvrdoj podlozi u Australiji?",o:["Australian Open","Rolan Garos","US Open"],a:0,ar:"Tenis"},
+  {q:"Koji Grend Slem turnir se igra u New Yorku?",o:["Australian Open","Vimbldon","US Open"],a:2,ar:"Tenis"},
+  {q:"Koja je dužina maratona?",o:["40 km","42,195 km","45 km"],a:1,ar:"Atletika"},
+  {q:"Koja je dužina standardne atletske staze na stadionu?",o:["500 metara","300 metara","400 metara"],a:2,ar:"Atletika"},
+  {q:"Koja zemlja je Usain Bolt predstavljao?",o:["Velika Britanija","Jamajka","SAD"],a:1,ar:"Atletika"},
+  {q:"Koliko trkača čini jednu štafetnu ekipu u atletici?",o:["4 trkača","5 trkača","3 trkača"],a:0,ar:"Atletika"},
+  {q:"Koja disciplina kombinuje 10 atletskih disciplina kod muškaraca?",o:["Petoboj","Deseteroboj","Sedmeroboj"],a:1,ar:"Atletika"},
+  {q:"Koja disciplina kombinuje 7 atletskih disciplina kod žena?",o:["Deseteroboj","Trijatlon","Sedmeroboj"],a:2,ar:"Atletika"},
+  {q:"Koja je svjetska atletska federacija?",o:["FIBA","FIFA","World Athletics"],a:2,ar:"Atletika"},
+  {q:"Koje su četiri osnovne plivačke tehnike?",o:["Delfin, prsno, ronjenje, skokovi","Kraul, leđno, bočno, mješovito","Kraul, delfin, leđno, prsno"],a:2,ar:"Plivanje"},
+  {q:"Koja plivačka tehnika se smatra najbržom?",o:["Prsno","Kraul (slobodan stil)","Leđno"],a:1,ar:"Plivanje"},
+  {q:"Koliko igrača jednog tima je u vodi u vaterpolu?",o:["7","8","6"],a:0,ar:"Plivanje"},
+  {q:"Koja je standardna dužina olimpijskog plivačkog bazena?",o:["25 metara","50 metara","100 metara"],a:1,ar:"Plivanje"},
+  {q:"Šta je 'delfin' stil poznat i kao?",o:["Kraul","Leptir (butterfly)","Bočno plivanje"],a:1,ar:"Plivanje"},
+  {q:"Koje sprave spadaju u žensku sportsku gimnastiku?",o:["Preskok, dvovisinski razboj, greda, parter","Krugovi, vratilo, parter, preskok","Samo parter i greda"],a:0,ar:"Gimnastika"},
+  {q:"Šta je 'salto' u gimnastici?",o:["Hodanje po gredi","Okret tijela kroz vazduh oko horizontalne ose","Skok u dalj"],a:1,ar:"Gimnastika"},
+  {q:"Koji sport je poznat kao 'ritmička' verzija gimnastike?",o:["Sportska gimnastika","Akrobatika","Ritmička gimnastika"],a:2,ar:"Gimnastika"},
+  {q:"Koji borilački sport je nastao u Japanu i znači 'mekani put'?",o:["Taekwondo","Karate","Džudo"],a:2,ar:"Borilački sportovi"},
+  {q:"Koji borilački sport potiče iz Koreje?",o:["Taekwondo","Sumo","Džudo"],a:0,ar:"Borilački sportovi"},
+  {q:"Koliko traje jedna runda u profesionalnom boksu?",o:["2 minuta","5 minuta","3 minuta"],a:2,ar:"Borilački sportovi"},
+  {q:"Koja disciplina rvanja se odlikuje hvatovima samo iznad pojasa?",o:["Grčko-rimsko rvanje","Slobodno rvanje","Sambo"],a:0,ar:"Borilački sportovi"},
+  {q:"Šta je 'tatami' u borilačkim sportovima?",o:["Naziv takmičenja","Vrsta pojasa","Strunjača/podloga na kojoj se odvija borba"],a:2,ar:"Borilački sportovi"},
+  {q:"Koji pojas označava najviši stepen majstorstva u džudou i karateu?",o:["Žuti pojas","Crni pojas","Bijeli pojas"],a:1,ar:"Borilački sportovi"},
+  {q:"Šta je 'ipon' u džudou?",o:["Najviša ocjena koja odmah donosi pobjedu","Vrsta zagrijavanja","Tehnička greška"],a:0,ar:"Borilački sportovi"},
+  {q:"Šta je 'sparing' u borilačkim sportovima?",o:["Vrsta opreme","Trenažna borba radi vježbanja tehnike","Zvanično takmičenje"],a:1,ar:"Borilački sportovi"},
+  {q:"Koliko kostiju ima odrasli ljudski skelet?",o:["186","206","226"],a:1,ar:"Anatomija"},
+  {q:"Koji je najveći mišić u ljudskom tijelu?",o:["Gluteus maximus","Biceps","Triceps"],a:0,ar:"Anatomija"},
+  {q:"Koja vrsta mišićne kontrakcije se javlja bez promjene dužine mišića?",o:["Izotonička","Izokinetička","Izometrijska"],a:2,ar:"Anatomija"},
+  {q:"Koja vrsta mišićnog vlakna je prilagođena za izdržljivost (aerobni rad)?",o:["Brza (tip II) vlakna","Spora (tip I) vlakna","Mješovita vlakna"],a:1,ar:"Anatomija"},
+  {q:"Koji energetski sistem se koristi u kratkim eksplozivnim aktivnostima (do 10 sekundi)?",o:["Sistem masti","ATP-CP (fosfageni) sistem","Aerobni sistem"],a:1,ar:"Anatomija"},
+  {q:"Koji energetski sistem dominira u dugotrajnim aktivnostima niskog intenziteta?",o:["ATP-CP sistem","Anaerobni laktatni sistem","Aerobni (oksidativni) sistem"],a:2,ar:"Anatomija"},
+  {q:"Šta predstavlja VO2 max?",o:["Maksimalnu silu mišića","Maksimalnu potrošnju kiseonika tokom vježbanja","Maksimalni broj otkucaja srca"],a:1,ar:"Anatomija"},
+  {q:"Koja je normalna frekvencija srca u mirovanju kod zdrave odrasle osobe?",o:["40-50 otkucaja u minuti","60-80 otkucaja u minuti","100-120 otkucaja u minuti"],a:1,ar:"Anatomija"},
+  {q:"Koji je najveći zglob u ljudskom tijelu?",o:["Zglob koljena","Zglob lakta","Zglob ručja"],a:0,ar:"Anatomija"},
+  {q:"Šta je 'anaerobni prag'?",o:["Maksimalna brzina trčanja","Intenzitet vježbanja na kojem se laktat počinje brzo nagomilavati","Minimalna brzina hodanja"],a:1,ar:"Anatomija"},
+  {q:"Koji hormon se naziva 'hormon stresa'?",o:["Melatonin","Kortizol","Insulin"],a:1,ar:"Anatomija"},
+  {q:"Koji hormon je ključan za rast i oporavak mišića?",o:["Hormon rasta (GH) i testosteron","Adrenalin isključivo","Melatonin"],a:0,ar:"Anatomija"},
+  {q:"Šta je 'gojaznost' u medicinskom smislu?",o:["Stanje povećane fleksibilnosti","Stanje povećane mišićne mase","Stanje prekomjernog nagomilavanja tjelesne masti"],a:2,ar:"Anatomija"},
+  {q:"Koja je najčešća posturalna deformacija kičme kod djece (lateralno iskrivljenje)?",o:["Skolioza","Kifoza","Lordoza"],a:0,ar:"Anatomija"},
+  {q:"Šta je 'kifoza' kao posturalni poremećaj?",o:["Ravna leđa","Pojačana zakrivljenost grudnog dijela kičme (pogrbljenost)","Lateralno iskrivljenje kičme"],a:1,ar:"Anatomija"},
+  {q:"Šta je 'fleksibilnost' kao motorička sposobnost?",o:["Sposobnost brzog trčanja","Sposobnost dugotrajnog rada","Sposobnost izvođenja pokreta velike amplitude"],a:2,ar:"Motorika"},
+  {q:"Koja motorička sposobnost se odnosi na izvođenje pokreta u najkraćem mogućem vremenu?",o:["Brzina","Ravnoteža","Snaga"],a:0,ar:"Motorika"},
+  {q:"Šta je 'agilnost' u sportskom treningu?",o:["Maksimalna brzina trčanja u pravoj liniji","Sposobnost brze promjene pravca kretanja uz kontrolu tijela","Sposobnost dizanja maksimalnog tereta"],a:1,ar:"Motorika"},
+  {q:"Koja je definicija pojma 'eksplozivna snaga'?",o:["Sposobnost fine motorike","Sposobnost dugotrajnog napora","Sposobnost razvijanja maksimalne sile u najkraćem vremenu"],a:2,ar:"Motorika"},
+  {q:"Koja motorička sposobnost je dominantna u maratonu?",o:["Eksplozivna snaga","Izdržljivost (aerobna)","Fleksibilnost"],a:1,ar:"Motorika"},
+  {q:"Koja motorička sposobnost je dominantna u sprinterskim disciplinama (100m)?",o:["Fleksibilnost","Aerobna izdržljivost","Brzina i eksplozivna snaga"],a:2,ar:"Motorika"},
+  {q:"Koji vid treninga ima za cilj povećanje aerobnog kapaciteta?",o:["Trening maksimalne sile","Trening izdržljivosti (kardio)","Trening fleksibilnosti"],a:1,ar:"Trening"},
+  {q:"Šta je 'zagrijavanje' (warm-up) u sportskom treningu?",o:["Mjerenje rezultata","Priprema organizma za fizičku aktivnost","Faza odmora nakon treninga"],a:1,ar:"Trening"},
+  {q:"Šta predstavlja pojam 'superkompenzacija' u teoriji treninga?",o:["Trenutni gubitak forme","Period mirovanja bez efekta","Period oporavka u kojem se sposobnosti povećavaju iznad početnog nivoa"],a:2,ar:"Trening"},
+  {q:"Šta je 'periodizacija treninga'?",o:["Nasumično variranje vježbi","Planiranje treninga kroz faze radi postizanja vrhunske forme","Trening samo jednom godišnje"],a:1,ar:"Trening"},
+  {q:"Koja faza sportske sezone je usmjerena na izgradnju opšte kondicije?",o:["Takmičarski period","Period odmora","Pripremni period"],a:2,ar:"Trening"},
+  {q:"Koji vid istezanja se preporučuje nakon treninga radi povećanja fleksibilnosti?",o:["Dinamičko istezanje","Statičko istezanje","Balističko istezanje"],a:1,ar:"Trening"},
+  {q:"Šta podrazumijeva pojam 'preopterećenje' (overtraining)?",o:["Period odmora prije sezone","Stanje smanjene performanse zbog nedovoljnog odmora i prekomjernog treninga","Povećanje broja pobjeda"],a:1,ar:"Trening"},
+  {q:"Koja disciplina nauke se bavi proučavanjem pokreta ljudskog tijela?",o:["Kineziologija","Psihologija sporta","Sociologija sporta"],a:0,ar:"Kineziologija"},
+  {q:"Šta predstavlja pojam 'antropometrija' u sportu?",o:["Mjerenje psihičkih sposobnosti","Mjerenje brzine reakcije","Mjerenje tjelesnih dimenzija i sastava tijela"],a:2,ar:"Kineziologija"},
+  {q:"Koji test se koristi za procjenu aerobne izdržljivosti?",o:["Test fleksibilnosti","Cooper test (12-minutni test trčanja)","Test snage stiska šake"],a:1,ar:"Kineziologija"},
+  {q:"Koja naučna disciplina se bavi psihološkim aspektima takmičenja i treninga?",o:["Sportska sociologija","Sportska psihologija","Biomehanika"],a:1,ar:"Kineziologija"},
+  {q:"Koja zemlja se smatra rodnim mjestom modernog fudbala?",o:["Brazil","Italija","Engleska"],a:2,ar:"Istorija sporta"},
+  {q:"Koje godine je osnovan FC Barcelona?",o:["1902.","1905.","1899."],a:2,ar:"Istorija sporta"},
+  {q:"Koje godine je osnovan Real Madrid?",o:["1910.","1902.","1899."],a:1,ar:"Istorija sporta"},
+  {q:"Ko je najtrofejniji klub u istoriji Lige šampiona?",o:["Liverpool","AC Milan","Real Madrid"],a:2,ar:"Istorija sporta"},
+  {q:"Ko je poznat kao 'Kralj fudbala'?",o:["Pep Gvardiola","Pele","Maradona"],a:1,ar:"Istorija sporta"},
+  {q:"Iz koje zemlje je fudbaler Dijego Maradona?",o:["Argentina","Brazil","Urugvaj"],a:0,ar:"Istorija sporta"},
+  {q:"Iz koje zemlje je teniser Novak Đoković?",o:["Srbija","Hrvatska","Crna Gora"],a:0,ar:"Istorija sporta"},
+  {q:"Koja košarkaška liga je najjača na svijetu?",o:["EuroLiga","NBA","ABA liga"],a:1,ar:"Istorija sporta"},
+  {q:"Za koji klub je Majkl Džordan ostvario najveće uspjehe?",o:["Boston Seltiksi","Čikago Bulsi","LA Lejkersi"],a:1,ar:"Istorija sporta"},
+  {q:"Koja olimpijska disciplina kombinuje skijaško trčanje i pucanje?",o:["Nordijska kombinacija","Biatlon","Triatlon"],a:1,ar:"Istorija sporta"},
+  {q:"Koja disciplina kombinuje trčanje, plivanje i biciklizam?",o:["Biatlon","Triatlon","Pentatlon"],a:1,ar:"Istorija sporta"},
+  {q:"Iz koje zemlje je fudbaler Lionel Mesi?",o:["Brazil","Argentina","Španija"],a:1,ar:"Istorija sporta"},
+  {q:"Iz koje zemlje je fudbaler Kristijano Ronaldo?",o:["Španija","Portugal","Italija"],a:1,ar:"Istorija sporta"},
+  {q:"Za koji klub je Kristijano Ronaldo osvojio najviše Liga šampiona titula?",o:["Juventus","Real Madrid","Manchester United"],a:1,ar:"Istorija sporta"},
+  {q:"Koji grad je domaćin Zimskih olimpijskih igara 1984. godine?",o:["Sarajevo","Banja Luka","Beograd"],a:0,ar:"Region"},
+  {q:"U kojoj državi se nalazi grad Banja Luka?",o:["Hrvatska","Srbija","Bosna i Hercegovina"],a:2,ar:"Region"},
+  {q:"Koja je glavna fudbalska liga u Bosni i Hercegovini?",o:["HNL","Premijer liga BiH","Prva liga Srbije"],a:1,ar:"Region"},
+  {q:"Koji fudbalski klub iz Banje Luke se smatra najtrofejnijim?",o:["FK Borac Banja Luka","FK Sloboda","FK Željezničar"],a:0,ar:"Region"},
+  {q:"Koja regionalna košarkaška liga okuplja klubove iz balkanskih zemalja?",o:["EuroLiga","ABA liga","NBA"],a:1,ar:"Region"},
+  {q:"Koji sport je tradicionalno najpopularniji u Bosni i Hercegovini?",o:["Hokej na ledu","Bejzbol","Fudbal"],a:2,ar:"Region"},
+  {q:"Šta je 'derbi vječitih rivala' u beogradskom fudbalu?",o:["Utakmica dva kluba iz Zagreba","Utakmica dva kluba iz Sarajeva","Utakmica Partizan — Crvena zvezda"],a:2,ar:"Region"},
+  {q:"Šta znači termin 'fer plej' u sportu?",o:["Pošteno i sportsko ponašanje","Strategija odbrane","Pobjeda po svaku cijenu"],a:0,ar:"Terminologija"},
+  {q:"Šta označava termin 'doping' u sportu?",o:["Vrsta sportske opreme","Tehnika zagrijavanja","Upotreba nedozvoljenih supstanci za poboljšanje performansi"],a:2,ar:"Terminologija"},
+  {q:"Koja organizacija se bavi globalnom borbom protiv dopinga?",o:["MOK isključivo","WADA (Svjetska antidopinška agencija)","FIFA"],a:1,ar:"Terminologija"},
+  {q:"Šta znači termin 'amaterski sport'?",o:["Bavljenje sportom bez primanja novčane nadoknade","Sport za djecu isključivo","Profesionalno bavljenje sportom"],a:0,ar:"Terminologija"},
+  {q:"Šta označava termin 'transfer' u sportu?",o:["Prelazak igrača iz jednog kluba u drugi","Vrsta treninga","Vrsta takmičenja"],a:0,ar:"Terminologija"},
+  {q:"Šta je 'play-off' faza takmičenja?",o:["Prijateljski turnir","Eliminacijska faza nakon grupne faze","Prva faza sezone"],a:1,ar:"Terminologija"},
+  {q:"Šta označava skraćenica MOK?",o:["Multinacionalni olimpijski klub","Međunarodni olimpijski komitet","Međunarodna organizacija košarke"],a:1,ar:"Terminologija"},
+  {q:"Šta označava skraćenica FIFA?",o:["Federacija internacionalnih fudbalskih asocijacija Afrike","Međunarodna fudbalska federacija","Francuska institucija za fudbalsku administraciju"],a:1,ar:"Terminologija"},
+  {q:"Šta označava skraćenica UEFA?",o:["Ujedinjena evropska fudbalska arena","Unija evropskih fudbalskih asocijacija","Univerzalna evropska fudbalska agencija"],a:1,ar:"Terminologija"},
+  {q:"Šta označava skraćenica NBA?",o:["Nacionalna boksačka asocijacija","Nacionalna košarkaška asocijacija","Nova bejzbol asocijacija"],a:1,ar:"Terminologija"},
+  {q:"Šta je 'presing' u timskim sportovima?",o:["Faza odmora","Agresivna odbrana koja vrši pritisak na protivnika sa loptom","Vrsta napada bez lopte"],a:1,ar:"Terminologija"},
+  {q:"Šta je 'kapiten' tima u sportu?",o:["Vodeći igrač koji nosi traku i predstavlja tim na terenu","Fizioterapeut tima","Trener tima"],a:0,ar:"Terminologija"},
+  {q:"Šta je 'lični rekord' (personal best) sportiste?",o:["Najgori rezultat sportiste","Prosječan rezultat","Najbolji rezultat koji je sportista ostvario u svojoj karijeri"],a:2,ar:"Terminologija"},
+  {q:"Koji broj igrača čini bejzbol tim na terenu?",o:["10","8","9"],a:2,ar:"Drugi sportovi"},
+  {q:"Koliko inninga ima standardna bejzbol utakmica?",o:["11","9","7"],a:1,ar:"Drugi sportovi"},
+  {q:"Koji sport koristi termin 'home run'?",o:["Ragbi","Kriket","Bejzbol"],a:2,ar:"Drugi sportovi"},
+  {q:"Koliko igrača jednog tima je na terenu u ragbiju (ragbi union)?",o:["15","11","13"],a:0,ar:"Drugi sportovi"},
+  {q:"Koji sport se igra reketom i 'volan' perlicom preko mreže?",o:["Skvoš","Tenis","Badminton"],a:2,ar:"Drugi sportovi"},
+  {q:"Koji sport se igra u zatvorenoj prostoriji gdje se loptica odbija od zidova?",o:["Stoni tenis","Badminton","Skvoš"],a:2,ar:"Drugi sportovi"},
+  {q:"Koja zemlja dominira svjetskim stonim tenisom decenijama?",o:["Kina","Njemačka","Švedska"],a:0,ar:"Drugi sportovi"},
+  {q:"Koje dvije osnovne discipline postoje u olimpijskom dizanju tegova?",o:["Čučanj i mrtvo dizanje","Potisak i zaklon","Trzaj i nabačaj"],a:2,ar:"Drugi sportovi"},
+  {q:"Koji sport koristi floret, sablju ili epee kao opremu?",o:["Borilački sportovi","Streličarstvo","Mačevanje"],a:2,ar:"Drugi sportovi"},
+  {q:"Koji sport koristi luk i strijelu za gađanje cilja?",o:["Mačevanje","Biatlon","Streličarstvo"],a:2,ar:"Drugi sportovi"},
+  {q:"Koja je olimpijska disciplina koja kombinuje mačevanje, plivanje, jahanje, pucanje i trčanje?",o:["Heptatlon","Triatlon","Moderni pentatlon"],a:2,ar:"Drugi sportovi"},
+  {q:"Koji je main cilj nastave fizičkog vaspitanja u školama?",o:["Priprema za profesionalni sport","Razvoj motoričkih sposobnosti i zdravih navika kod djece i mladih","Selekcija vrhunskih sportista"],a:1,ar:"Fizičko vaspitanje"},
+  {q:"Šta je 'motoričko učenje'?",o:["Proces sticanja i usavršavanja pokreta kroz vježbanje","Proces mjerenja visine i težine","Učenje teorije sporta iz knjiga"],a:0,ar:"Fizičko vaspitanje"},
+  {q:"Koja institucija u RS/BiH obrazuje kadrove za profesore fizičkog vaspitanja?",o:["Fakultet fizičkog vaspitanja i sporta","Medicinski fakultet","Pravni fakultet"],a:0,ar:"Fizičko vaspitanje"},
+  {q:"Koji sport zahtijeva najveći broj igrača na terenu između: fudbal, rukomet, odbojka?",o:["Fudbal (11 igrača)","Rukomet (7 igrača)","Odbojka (6 igrača)"],a:0,ar:"Poređenje"},
+  {q:"Koji sport se ne igra loptom između: tenis, mačevanje, odbojka?",o:["Mačevanje","Tenis","Odbojka"],a:0,ar:"Poređenje"},
+  {q:"Koji sport ima najmanji broj igrača na terenu po timu između: košarka, odbojka, rukomet?",o:["Košarka (5 igrača)","Odbojka (6 igrača)","Rukomet (7 igrača)"],a:0,ar:"Poređenje"},
+  {q:"Koji je naziv za zatvoreni sportski objekat za košarku, rukomet, odbojku?",o:["Atletska staza","Stadion","Sportska (višenamjenska) dvorana"],a:2,ar:"Sportski objekti"},
+  {q:"Koji je naziv za otvoreni objekat namijenjen fudbalu i atletici?",o:["Stadion","Bazen","Dvorana"],a:0,ar:"Sportski objekti"},
+  {q:"Koji je naziv za sportski objekat namijenjen plivanju?",o:["Stadion","Dvorana","Bazen (plivački kompleks)"],a:2,ar:"Sportski objekti"},
+];
+
+let testQs=[], cur=0, answers={}, revealed={}, totalQ=30, reviewData=[];
+
+function shuffle(arr){let a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function startTest(){
+  totalQ=parseInt(document.getElementById('q-count').value);
+  testQs=shuffle(QS).slice(0,totalQ);
+  cur=0;answers={};revealed={};
+  document.getElementById('review-section').style.display='none';
+  showScreen('screen-test');
+  renderQ();
+}
+
+function renderQ(){
+  const q=testQs[cur];
+  const pct=((cur+1)/testQs.length)*100;
+  document.getElementById('progress').style.width=pct+'%';
+  document.getElementById('q-counter').textContent=(cur+1)+' / '+testQs.length;
+  const correct=Object.entries(answers).filter(([i,v])=>testQs[parseInt(i)].a===v).length;
+  document.getElementById('q-score-live').textContent=correct+' tačno';
+  const isAnswered=answers[cur]!==undefined;
+  const isRevealed=revealed[cur];
+  const locked=isAnswered||isRevealed;
+  const optsHTML=q.o.map((opt,i)=>{
+    let cls='opt'+(locked?' locked':'');
+    if(locked){
+      if(i===q.a)cls+=' correct';
+      else if(isAnswered&&answers[cur]===i&&i!==q.a)cls+=' wrong';
+    }else if(answers[cur]===i){cls+=' selected';}
+    return `<div class="${cls}" onclick="selectOpt(${i})">
+      <span class="letter">${['A','B','C'][i]}</span>
+      <span class="opt-text">${opt}</span>
+    </div>`;
+  }).join('');
+  document.getElementById('q-container').innerHTML=`
+    <div class="card">
+      <div class="q-meta">Pitanje ${cur+1} <span class="area-tag">${q.ar}</span></div>
+      <div class="q-text">${q.q}</div>
+      <div class="options">${optsHTML}</div>
+    </div>`;
+  document.getElementById('btn-prev').disabled=cur===0;
+  const isLast=cur===testQs.length-1;
+  document.getElementById('btn-next').style.display=isLast?'none':'inline-block';
+  document.getElementById('btn-finish').style.display=isLast?'inline-block':'none';
+  document.getElementById('btn-reveal').style.display=locked?'none':'inline-block';
+}
+
+function selectOpt(i){
+  if(answers[cur]!==undefined||revealed[cur])return;
+  answers[cur]=i;renderQ();
+}
+function revealAnswer(){revealed[cur]=true;renderQ();}
+function nextQ(){if(cur<testQs.length-1){cur++;renderQ();}}
+function prevQ(){if(cur>0){cur--;renderQ();}}
+
+function finishTest(){
+  let correct=0,wrong=0,skip=0;
+  reviewData=[];
+  testQs.forEach((q,i)=>{
+    const userAns=answers[i];
+    const isSkip=userAns===undefined||revealed[i];
+    const isCorrect=!isSkip&&userAns===q.a;
+    if(isSkip)skip++;else if(isCorrect)correct++;else wrong++;
+    reviewData.push({q,userAns,isSkip,isCorrect,idx:i});
+  });
+  const pct=Math.round((correct/testQs.length)*100);
+  document.getElementById('res-pct').textContent=pct+'%';
+  document.getElementById('res-correct').textContent=correct;
+  document.getElementById('res-wrong').textContent=wrong;
+  document.getElementById('res-skip').textContent=skip;
+  const msgs=['Odličan rezultat! Spreman si!','Vrlo dobar rezultat!','Dobar rezultat, nastavi!','Ima prostora za napredak.','Ponoviti gradivo.'];
+  const mi=pct>=90?0:pct>=75?1:pct>=60?2:pct>=40?3:4;
+  document.getElementById('res-msg').textContent=msgs[mi];
+  showScreen('screen-result');
+}
+
+function showReview(filter='sve'){
+  document.getElementById('review-section').style.display='block';
+  filterReview(filter,document.querySelector('.filter-btn.active'));
+}
+
+function filterReview(filter,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  const items=reviewData.filter(d=>{
+    if(filter==='tacno')return d.isCorrect;
+    if(filter==='netacno')return !d.isCorrect&&!d.isSkip;
+    if(filter==='preskoceno')return d.isSkip;
+    return true;
+  });
+  document.getElementById('review-list').innerHTML=items.map(d=>{
+    const icon=d.isSkip?'—':d.isCorrect?'✓':'✗';
+    const col=d.isSkip?'var(--text3)':d.isCorrect?'var(--success)':'var(--danger)';
+    return `<div class="review-item">
+      <div class="review-icon" style="color:${col};font-weight:700;">${icon}</div>
+      <div style="flex:1;">
+        <div class="review-q">${d.q.q}</div>
+        <div class="review-ans" style="color:var(--success);">Tačan: ${['A','B','C'][d.q.a]}. ${d.q.o[d.q.a]}</div>
+        ${!d.isCorrect&&!d.isSkip?`<div class="review-ans" style="color:var(--danger);">Tvoj odgovor: ${['A','B','C'][d.userAns]}. ${d.q.o[d.userAns]}</div>`:''}
+      </div>
+    </div>`;
+  }).join('')||(items.length===0?'<p style="color:var(--text3);font-size:14px;text-align:center;padding:1rem;">Nema pitanja u ovoj kategoriji.</p>':'');
+}
+
+function goHome(){showScreen('screen-start');}
+</script>
+</body>
+</html>
